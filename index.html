@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Sorting Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="controls">
+        <div class="slider-container">
+            <label class="label" for="sizeSlider">Array Size: <span id="sizeVal">50</span></label>
+            <input type="range" id="sizeSlider" min="10" max="150" value="50" oninput="updateSize()">
+        </div>
+
+        <div class="button-group">
+            <button id="resetBtn" onclick="resetArray()">New Array</button>
+            <button class="sortBtn" onclick="startSort(bubbleSort, '$O(n^2)$')">Bubble</button>
+            <button class="sortBtn" onclick="startSort(selectionSort, '$O(n^2)$')">Selection</button>
+            <button class="sortBtn" onclick="startSort(insertionSort, '$O(n^2)$')">Insertion</button>
+            <button class="sortBtn" onclick="startSort(quickSort, '$O(n \\log n)$')">Quick</button>
+            <button class="sortBtn" onclick="startSort(mergeSort, '$O(n \\log n)$')">Merge</button>
+            <button class="sortBtn" onclick="startSort(shellSort, '$O(n \\log^2 n)$')">Shell</button>
+            <button class="sortBtn" onclick="startSort(heapSort, '$O(n \\log n)$')">Heap</button>
+            <button class="sortBtn" onclick="startSort(cocktailSort, '$O(n^2)$')">Cocktail</button>
+            <button class="sortBtn" onclick="startSort(gnomeSort, '$O(n^2)$')">Gnome</button>
+            <button class="sortBtn" onclick="startSort(oddEvenSort, '$O(n^2)$')">Odd-Even</button>
+            <button class="sortBtn" onclick="startSort(combSort, '$O(n \\log n)$')">Comb</button>
+            <button class="sortBtn" onclick="startSort(cycleSort, '$O(n^2)$')">Cycle</button>
+            <button class="sortBtn" onclick="startSort(bitonicSort, '$O(\\log^2 n)$')">Bitonic</button>
+            <button class="sortBtn" onclick="startSort(pancakeSort, '$O(n^2)$')">Pancake</button>
+            <button class="sortBtn" onclick="startSort(stoogeSort, '$O(n^{2.7})$')">Stooge</button>
+            <button class="sortBtn" onclick="startSort(slowSort, '$O(n^{\\log n})$')">Slow</button>
+            <button class="sortBtn" onclick="startSort(radixSort, '$O(nk)$')">Radix</button>
+            <button class="sortBtn" onclick="startSort(bogoSort, '$O((n+1)!)$')">Bogo</button>
+        </div>
+        
+        <div class="stats-panel">
+            <div class="stat-box">
+                <span class="label">ELAPSED TIME</span>
+                <span id="timer" class="value">0ms</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">COMPLEXITY</span>
+                <span id="complexity" class="value">---</span>
+            </div>
+        </div>
+
+        <div class="desc-panel">
+            <span class="label">HOW IT WORKS</span>
+            <p id="descriptionText">Select an algorithm to see how it works.</p>
+        </div>
+    </div>
+    <div id="container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
