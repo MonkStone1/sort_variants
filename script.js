@@ -14,6 +14,32 @@ let timerInterval;
 let ARRAY_SIZE = 50;
 const DELAY = 40; 
 
+// Web Audio API Context
+let audioCtx = null;
+
+function playNote(freq, type, duration) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    oscillator.type = type;
+    oscillator.frequency.value = freq;
+    gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + duration);
+}
+
+function playChangeSound(val) {
+    playNote(200 + val, 'triangle', 0.05);
+}
+
+function playSortedSound(val) {
+    playNote(600 + val, 'sine', 0.1);
+}
+
 const sortDescriptions = {
     bubbleSort: "Compares adjacent elements. Swaps them if they are in the wrong order. Repeats this process until you sort the array completely.",
     selectionSort: "Divides your array into a sorted and an unsorted region. Finds the minimum element in the unsorted region. Swaps it with the first unsorted element.",
@@ -76,7 +102,10 @@ function startTimer() {
 
 function markSorted(index) {
     let bars = document.getElementsByClassName("bar");
-    if (bars[index]) bars[index].classList.add("sorted");
+    if (bars[index]) {
+        bars[index].classList.add("sorted");
+        playSortedSound(array[index]);
+    }
 }
 
 async function finishAnimation() {
@@ -112,6 +141,8 @@ async function swap(i, j) {
     
     bars[i].style.height = `${array[i]}px`;
     bars[j].style.height = `${array[j]}px`;
+    
+    playChangeSound(array[i]);
     
     bars[i].classList.remove("sorted");
     bars[j].classList.remove("sorted");
@@ -152,11 +183,13 @@ async function insertionSort() {
         while (j >= 0 && array[j] > key) {
             array[j + 1] = array[j];
             bars[j + 1].style.height = `${array[j + 1]}px`;
+            playChangeSound(array[j + 1]);
             j--;
             await sleep(DELAY);
         }
         array[j + 1] = key;
         bars[j + 1].style.height = `${key}px`;
+        playChangeSound(key);
     }
 }
 
@@ -194,18 +227,21 @@ async function merge(l, m, r) {
         if (left[i] <= right[j]) array[k] = left[i++];
         else array[k] = right[j++];
         bars[k].style.height = `${array[k]}px`;
+        playChangeSound(array[k]);
         await sleep(DELAY);
         k++;
     }
     while (i < left.length) {
         array[k] = left[i++];
         bars[k].style.height = `${array[k]}px`;
+        playChangeSound(array[k]);
         await sleep(DELAY);
         k++;
     }
     while (j < right.length) {
         array[k] = right[j++];
         bars[k].style.height = `${array[k]}px`;
+        playChangeSound(array[k]);
         await sleep(DELAY);
         k++;
     }
@@ -220,10 +256,12 @@ async function shellSort() {
             for (j = i; j >= gap && array[j - gap] > temp; j -= gap) {
                 array[j] = array[j - gap];
                 bars[j].style.height = `${array[j]}px`;
+                playChangeSound(array[j]);
                 await sleep(DELAY);
             }
             array[j] = temp;
             bars[j].style.height = `${array[j]}px`;
+            playChangeSound(array[j]);
         }
     }
 }
@@ -337,6 +375,7 @@ async function cycleSort() {
             array[pos] = item;
             item = temp;
             bars[pos].style.height = `${array[pos]}px`;
+            playChangeSound(array[pos]);
             await sleep(DELAY);
         }
         while (pos != start) {
@@ -347,9 +386,11 @@ async function cycleSort() {
             array[pos] = item;
             item = temp;
             bars[pos].style.height = `${array[pos]}px`;
+            playChangeSound(array[pos]);
             await sleep(DELAY);
         }
         bars[start].style.height = `${item}px`;
+        playChangeSound(item);
         array[start] = item;
         markSorted(start);
     }
@@ -426,6 +467,7 @@ async function radixSort() {
         for (let i = 0; i < array.length; i++) {
             array[i] = output[i];
             bars[i].style.height = `${array[i]}px`;
+            playChangeSound(array[i]);
             await sleep(DELAY);
         }
     }
